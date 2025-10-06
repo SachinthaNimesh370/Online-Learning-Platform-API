@@ -1,0 +1,2 @@
+Mongo db user name = sachinthanimesh370_db_user
+Mongo db password =  gTv30t1qwOjiCjqO
