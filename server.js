@@ -13,8 +13,8 @@ const app = express();
 const whitelist = [
 	'http://localhost:5173',
 	'http://localhost:5174',
-	'http://13.60.47.145',
-	'http://16.171.25.124'
+	'http://13.60.47.145:5173',
+	'http://16.171.25.124:5173'
 ];
 
 const corsOptions = {
