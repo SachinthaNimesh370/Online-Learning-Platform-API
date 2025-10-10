@@ -6,7 +6,14 @@ const authorize = require('../middleware/roleMiddleware');
 const router = express.Router();
 
 router.get('/', protect, courseController.getCourses);
-router.get('/:id', protect, courseController.getCourse);
+// static route must come before the param route so 'enrolled' isn't treated as an id
+router.get('/enrolled', protect, (req, res, next) => {
+  next();
+}, courseController.getEnrolledCourses);
+
+router.get('/:id', protect, (req, res, next) => {
+  next();
+}, courseController.getCourse);
 
 router.post('/', protect, authorize('instructor'), courseController.createCourse);
 router.put('/:id', protect, authorize('instructor'), courseController.updateCourse);
