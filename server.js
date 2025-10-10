@@ -12,7 +12,9 @@ const app = express();
 // Configure CORS with a whitelist so multiple dev origins are allowed
 const whitelist = [
 	'http://localhost:5173',
-	'http://localhost:5174'
+	'http://localhost:5174',
+	'http://13.60.47.145',
+	'http://16.171.25.124'
 ];
 
 const corsOptions = {
@@ -42,4 +44,4 @@ app.use('/api/courses', require('./routes/courseRoutes'));
 app.use('/api/chat', require('./routes/chatRoutes'));
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT,'0.0.0.0', () => console.log(`Server running on port ${PORT}`));
