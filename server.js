@@ -9,12 +9,37 @@ connectDB();
 const app = express();
 
 
-app.use(cors());
+// Configure CORS with a whitelist so multiple dev origins are allowed
+const whitelist = [
+	'http://localhost:5173',
+	'http://localhost:5174'
+];
+
+const corsOptions = {
+	origin: function (origin, callback) {
+		// allow requests with no origin (like curl, Postman)
+		if (!origin) return callback(null, true);
+		if (whitelist.indexOf(origin) !== -1) {
+			callback(null, true);
+		} else {
+			callback(new Error('Not allowed by CORS'));
+		}
+	},
+	methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+	allowedHeaders: ['Content-Type', 'Authorization'],
+	credentials: true
+};
+
+app.use(cors(corsOptions));
+// Note: avoid registering app.options with '*' directly — let the cors middleware
+// manage preflight headers for registered routes to prevent Express path parsing errors.
+
 app.use(express.json());
 
 
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/courses', require('./routes/courseRoutes'));
+app.use('/api/chat', require('./routes/chatRoutes'));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

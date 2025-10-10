@@ -2,7 +2,7 @@ const { registerUser, loginUser } = require('../services/authService');
 const generateToken = require('../utils/generateToken');
 
 const register = async (req, res) => {
-  // Lightweight logging to help debug unexpected 403 responses
+  
   console.log('[authController] register called', {
     path: req.path,
     method: req.method,

@@ -34,4 +34,14 @@ const enrollCourse = async (req, res) => {
   res.json({ message: 'Enrolled successfully', course });
 };
 
-module.exports = { createCourse, getCourses, getCourse, updateCourse, deleteCourse, enrollCourse };
+const getEnrolledCourses = async (req, res) => {
+  try {
+    const studentId = req.user._id;
+    const courses = await courseService.getCoursesByStudent(studentId);
+    res.json(courses);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { createCourse, getCourses, getCourse, updateCourse, deleteCourse, enrollCourse, getEnrolledCourses };

@@ -2,7 +2,7 @@ const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 
 const registerUser = async ({ name, email, password, role } = {}) => {
-  // Validate input early to avoid destructuring errors and give clearer messages
+
   if (!name || !email || !password) {
     throw new Error('Name, email and password are required');
   }
